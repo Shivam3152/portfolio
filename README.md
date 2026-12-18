@@ -1,20 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Shivam Kumar Jha — Engineering & Research
 
-# Run and deploy your AI Studio app
+Personal portfolio focused on mechanical engineering, additive manufacturing, materials science and predictive modeling.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/e16da5f4-d55e-4e96-a424-19d440f1e1eb
+Requires Node.js 20 or newer. No application dependencies or API keys are needed.
 
-## Run Locally
+```sh
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Open http://127.0.0.1:4173.
 
+## Build and check
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm run build
+npm run check
+```
+
+The build copies the four website files into `dist/`. Deploy that directory to a static host. `vercel.json` configures the build and output directory for Vercel.
+
+## Edit the portfolio
+
+- `index.html`: content, projects, education and contact links.
+- `styles.css`: responsive layout and visual design.
+- `script.js`: mobile navigation, copy-email button and footer year.
+- `favicon.svg`: site icon.
+
+The previous React source in `src/` and its configuration are retained as reference. They are not used by the new static build. The new page uses native HTML disclosures for project details and has no backend or API-key requirement. Google Fonts is optional; fallback fonts are included.
+
+The project illustrations are conceptual schematics, not experimental results. Content comes from the existing public portfolio. Add verified project reports and a public CV when available.
+
+## Hosting
+
+Uploading this repository does not itself configure a custom domain. If this repository is already connected to Vercel, pushes to its production branch can trigger a deployment. Otherwise import this repository into Vercel and associate the existing domain through the hosting settings.

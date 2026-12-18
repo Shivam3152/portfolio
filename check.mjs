@@ -1,0 +1,10 @@
+import {readFileSync, existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync('dist/index.html','utf8');
+const ids=[...html.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);
+assert.equal(ids.length,new Set(ids).size,'Duplicate IDs');
+for(const a of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(a[1]),`Missing anchor ${a[1]}`);
+for(const f of ['styles.css','script.js','favicon.svg']) assert(existsSync(`dist/${f}`));
+assert(html.includes('name="viewport"'));
+assert(!html.includes('My Google AI Studio App'));
+console.log('Navigation anchors, local assets, responsive metadata and page title validated.');
