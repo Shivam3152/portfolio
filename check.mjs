@@ -1,10 +1,24 @@
 import {readFileSync, existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const html=readFileSync('dist/index.html','utf8');
-const ids=[...html.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);
-assert.equal(ids.length,new Set(ids).size,'Duplicate IDs');
-for(const a of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(a[1]),`Missing anchor ${a[1]}`);
-for(const f of ['styles.css','script.js','favicon.svg']) assert(existsSync(`dist/${f}`));
-assert(html.includes('name="viewport"'));
-assert(!html.includes('My Google AI Studio App'));
-console.log('Navigation anchors, local assets, responsive metadata and page title validated.');
+import path from 'node:path';
+const pages=['index.html','titanium-research.html','smart-irrigation.html','resume.html'];
+const idsByPage=new Map();
+for(const file of pages){
+  const html=readFileSync(`dist/${file}`,'utf8');
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(ids.length,new Set(ids).size,`Duplicate IDs: ${file}`);
+  idsByPage.set(file,new Set(ids));
+  assert(html.includes('name="viewport"'));
+  assert(!/Mario Rhodes|My Google AI Studio App/.test(html));
+}
+for(const file of pages){
+  const html=readFileSync(`dist/${file}`,'utf8');
+  for(const [,target] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(/^(https?:|mailto:|data:)/.test(target))continue;
+    const [resource,anchor]=target.split('#');
+    const resolved=resource||file;
+    assert(existsSync(path.join('dist',resolved)),`Broken local URL ${target} in ${file}`);
+    if(anchor)assert(idsByPage.get(resolved)?.has(anchor),`Broken anchor ${target} in ${file}`);
+  }
+}
+console.log('All four pages, local image assets, navigation links, anchors and page metadata validated.');
